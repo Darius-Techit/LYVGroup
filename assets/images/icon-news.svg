@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round">
+  <!-- tờ báo: trang chính + nếp gấp bên trái -->
+  <path d="M19.5 22H12.5A3 3 0 0 0 9.5 25V48A5 5 0 0 0 19.5 48V13A3 3 0 0 1 22.5 10H52A3 3 0 0 1 55 13V48A5 5 0 0 1 50 53H14.5"/>
+  <!-- chữ NEWS + 3 chấm -->
+  <text x="34" y="22.4" fill="#fff" stroke="none" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif" font-weight="700" font-size="8.2" letter-spacing="0.4">NEWS</text>
+  <g fill="#fff" stroke="none">
+    <circle cx="50.8" cy="15.4" r="0.95"/>
+    <circle cx="50.8" cy="18.4" r="0.95"/>
+    <circle cx="50.8" cy="21.4" r="0.95"/>
+  </g>
+  <!-- biểu đồ tròn -->
+  <circle cx="28.5" cy="34" r="5.5"/>
+  <path d="M28.5 28.5V34H34"/>
+  <!-- các dòng chữ -->
+  <path d="M38.5 31H49.5M38.5 37H49.5M25 44H49.5M25 48.5H43"/>
+</svg>

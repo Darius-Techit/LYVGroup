@@ -40,9 +40,14 @@ $rs_banner = fetch_to_array($sql_banner);
     <link rel="stylesheet" href="./assets/css/home.css?v=<?= @filemtime(__DIR__ . '/../assets/css/home.css') ?>">
     <link rel="stylesheet" href="./assets/css/job.css">
     <link rel="stylesheet" href="./assets/css/intro.css">
-    <link rel="stylesheet" href="./assets/css/new.css">
+    <!-- khối giới thiệu (giống trang Giới thiệu): Anton / Playfair Display / Montserrat nghiêng + about.css -->
+    <link href="https://fonts.googleapis.com/css2?family=Anton&family=Montserrat:ital,wght@1,400..800&family=Playfair+Display:ital,wght@1,600;1,700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="./assets/css/about.css?v=<?= @filemtime(__DIR__ . '/../assets/css/about.css') ?>">
+    <link rel="stylesheet" href="./assets/css/new.css?v=<?= @filemtime(__DIR__ . '/../assets/css/new.css') ?>">
     <!-- thẻ việc làm dùng chung với trang Việc làm -->
     <link rel="stylesheet" href="./assets/css/job-list.css?v=<?= @filemtime(__DIR__ . '/../assets/css/job-list.css') ?>">
+    <!-- modal ứng tuyển dùng chung với trang Việc làm -->
+    <link rel="stylesheet" href="./assets/css/apply-modal.css?v=<?= @filemtime(__DIR__ . '/../assets/css/apply-modal.css') ?>">
 
     <link href="./assets/vendor/ckeditor5/ckeditor5.css" rel="stylesheet">
 
@@ -231,28 +236,18 @@ $rs_banner = fetch_to_array($sql_banner);
 </div>
 
 
-<div class="intro">
-    <div class="intro-selection">
-        <h1><?= $intro; ?></h1>
-        <h2 style="font-weight: bold;"><?= $lacty; ?></h2>
-    </div>
-    <p style="font-size: 18px;"><?= $intro_detail; ?>
-    </p>
-
-    <div class="intro-selection">
-        <h1><?= $why; ?></h1>
-        <h2 style="font-weight: bold;"><?= $choose; ?></h2>
-    </div>
-    <p style="font-size: 18px;">
-        <?= $intro_about; ?>
-    </p>
-</div>
+<!-- Khối giới thiệu: dùng chung với trang Giới thiệu (pages/intro.php) -->
+<?php
+$ab_modifier = 'ab--home';
+include(__DIR__ . '/../layouts/about-block.php');
+?>
 
 <div class="screen-padding">
     <div style="margin-bottom:40px">
         <?php if (!empty($rs_news)) {
-            echo '<h2 style="color:var(--yellow-color); text-align: center;" class="title-name">
-                    <img src="./assets/images/news.png" alt="" style="width: 24px;"> ' . $general_news . ' <img src="./assets/images/news.png" alt="" style="width: 24px;">
+            echo '<h2 class="title-name news-heading">
+                    <span class="news-heading__icon"><img src="./assets/images/icon-news.svg" alt=""></span>
+                    ' . $general_news . '
                 </h2>
                 <div class ="d-flex justify-content-end">
                     <a href="./pages/new.php" class="d-block text-end news m-0">' . $see_all . ' >>></a> 
@@ -352,72 +347,98 @@ $rs_banner = fetch_to_array($sql_banner);
 
 </div>
 <!-- modal apply -->
-<div class="modal fade" style="padding-top: 0px;background: rgb(0, 0, 0, 0.4);" id="modal_apply" tabindex="-1" aria-labelledby="exampleModalLabel" aria-hidden="true">
-    <div class="modal-dialog modal-lg modal-dialog-centered">
-        <form id="apply_form" enctype="multipart/form-data" method="POST" novalidate>
-            <div class="modal-content">
+<div class="modal fade hj-apply" id="modal_apply" tabindex="-1" aria-labelledby="modal_apply_label" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content">
+            <form id="apply_form" class="hj-apply__form" enctype="multipart/form-data" method="POST" novalidate>
                 <div class="modal-header">
-                    <p class="modal-title fs-5 fw-semibold" id="exampleModalLabel" style="color:black;">
-                        <?= $apply_for_position; ?> <span style="color: var(--green-color);" id="job_name"></span></p>
-                    <button type="button" class="btn-close text-danger" data-bs-dismiss="modal" aria-label="Close"></button>
+                    <div class="hj-apply__head">
+                        <span class="hj-apply__icon"><i class="fa-solid fa-paper-plane"></i></span>
+                        <h2 class="hj-apply__titles" id="modal_apply_label">
+                            <span class="hj-apply__eyebrow"><?= $apply_for_position; ?></span>
+                            <span class="hj-apply__title" id="job_name"></span>
+                        </h2>
+                    </div>
+                    <button type="button" class="hj-apply__close" data-bs-dismiss="modal" aria-label="<?= $close; ?>"><i class="fa-solid fa-xmark"></i></button>
                 </div>
-                <p style="color: var(--green-color); font-weight: bold; margin:10px 32px 0"> <?= $please_fill_in_all; ?></p>
-                <div class="modal-body ">
-                    <div style="border: 1px dashed green; border-radius: 8px; padding:16px; margin:0px 16px;">
-                        <input type="hidden" name="Job_Id" id="job_id">
-                        <!-- <input type="hidden" id="position_level" name="Position_Level" value=""> -->
 
-                        <div class="text-dark row">
-                            <div class="py-2 col-md-6">
-                                <span><?= $full_name; ?> <span style="color: red;">*</span></span>
-                                <input type="text" class="form-control" id="name" name="Name" placeholder="<?= $enter_full_name; ?>">
-                            </div>
-                            <div class="py-2 col-md-6">
-                                <span><?= $birth; ?> <span style="color: red;">*</span></span>
-                                <!-- <input type="date" class="form-control" id="birthday" name="Birthday" placeholder=""> -->
-                                <input type="text" class="form-control" id="birthday" name="Birthday"
-                                    placeholder="yyyy/mm/dd" onfocus="this.type='date'" onblur="if(!this.value)this.type='text'">
+                <div class="modal-body">
+                    <input type="hidden" name="Job_Id" id="job_id">
 
-                            </div>
-                            <div class="py-2 col-md-6">
-                                <span><?= $phone_number; ?> <span style="color: red;">*</span></span>
-                                <input type="tel" maxlength="10"
-                                    pattern="^0[0-9]{9}$" class="form-control"
-                                    id="phone" name="Phone" placeholder="<?= $enter_phone; ?>">
-                            </div>
+                    <p class="hj-apply__hint">
+                        <i class="fa-solid fa-circle-info"></i>
+                        <span><?= rtrim(trim($please_fill_in_all), ':'); ?>.
+                            <?= $lang == 'en' ? 'Fields marked' : 'Mục có dấu'; ?> <span class="hj-req">*</span>
+                            <?= $lang == 'en' ? 'are required.' : 'là bắt buộc.'; ?></span>
+                    </p>
 
-                            <div class="py-2 col-md-6">
-                                <span>Email</span>
-                                <input type="email" class="form-control" id="email" name="Email" placeholder="<?= $enter_email; ?>">
+                    <div class="hj-apply__grid">
+                        <div class="hj-field">
+                            <label class="hj-field__label" for="name"><?= $full_name; ?> <span class="hj-req">*</span></label>
+                            <div class="hj-field__control">
+                                <i class="fa-regular fa-user hj-field__icon"></i>
+                                <input type="text" class="form-control" id="name" name="Name" autocomplete="name"
+                                    placeholder="<?= $enter_full_name; ?>">
                             </div>
                         </div>
-                        <div id="cv_block" class=" pt-2 pb-3 ">
-                            <h6 class="text-dark fw-normal"><i class="bi bi-person-rolodex"></i> <?= $select_cv_to_apply; ?><span style="color: red;"> *</span></h6>
-                            <div style="display: flex;">
-                                <div class="d-flex align-items-center form-control p-0 w-100 position-relative">
-                                    <label for="input_file" class="btn btn-secondary"
-                                        style="border-top-right-radius: 0;border-bottom-right-radius: 0;
-                                    border-top-left-radius:3px;border-bottom-left-radius:3px;"><?= $choose_cv; ?></label>
-                                    <span id="file_text" class="ms-2"><?= $no_file; ?></span>
-                                    <input type="file" id="input_file" name="CV" accept=".pdf">
-                                    <button type="button" class="btn-file" id="btn_remove" style="display: none;">✕</button>
-                                </div>
+                        <div class="hj-field">
+                            <label class="hj-field__label" for="birthday"><?= trim($birth); ?> <span class="hj-req">*</span></label>
+                            <div class="hj-field__control">
+                                <i class="fa-regular fa-calendar hj-field__icon"></i>
+                                <input type="text" class="form-control" id="birthday" name="Birthday" autocomplete="bday"
+                                    placeholder="yyyy/mm/dd" onfocus="this.type='date'" onblur="if(!this.value)this.type='text'">
                             </div>
+                        </div>
+                        <div class="hj-field">
+                            <label class="hj-field__label" for="phone"><?= $phone_number; ?> <span class="hj-req">*</span></label>
+                            <div class="hj-field__control">
+                                <i class="fa-solid fa-phone hj-field__icon"></i>
+                                <input type="tel" maxlength="10" pattern="^0[0-9]{9}$" inputmode="numeric" autocomplete="tel"
+                                    class="form-control" id="phone" name="Phone" placeholder="<?= $enter_phone; ?>">
+                            </div>
+                        </div>
+                        <div class="hj-field">
+                            <label class="hj-field__label" for="email">Email</label>
+                            <div class="hj-field__control">
+                                <i class="fa-regular fa-envelope hj-field__icon"></i>
+                                <input type="email" class="form-control" id="email" name="Email" autocomplete="email"
+                                    placeholder="<?= $enter_email; ?>">
+                            </div>
+                        </div>
+                    </div>
+
+                    <div id="cv_block" class="hj-upload">
+                        <label class="hj-field__label" for="input_file"><?= $select_cv_to_apply; ?> <span class="hj-req">*</span></label>
+                        <div class="hj-file">
+                            <div class="hj-file__drop">
+                                <span class="hj-file__icon">
+                                    <i class="fa-solid fa-cloud-arrow-up ico-empty"></i>
+                                    <i class="fa-solid fa-file-pdf ico-file"></i>
+                                </span>
+                                <span class="hj-file__text">
+                                    <span id="file_text" class="hj-file__name"><?= $no_file; ?></span>
+                                    <span class="hj-file__hint">
+                                        <span class="hint-empty"><?= $lang == 'en' ? 'Click or drag a PDF file here' : 'Bấm hoặc kéo thả file PDF vào đây'; ?></span>
+                                        <span class="hint-file"><?= $lang == 'en' ? 'Click to choose another file' : 'Bấm để chọn file khác'; ?></span>
+                                    </span>
+                                </span>
+                                <span class="hj-file__btn"><?= $choose_cv; ?></span>
+                            </div>
+                            <input type="file" id="input_file" name="CV" accept=".pdf">
+                            <button type="button" class="hj-file__remove" id="btn_remove" style="display: none;"
+                                aria-label="<?= $lang == 'en' ? 'Remove file' : 'Xoá file'; ?>"><i class="fa-solid fa-xmark"></i></button>
                         </div>
                     </div>
                 </div>
 
                 <div class="modal-footer">
-                    <!-- <button type="submit" class="btn btn-success" id="save" onclick="saveApply('<?= $lang; ?>')"
-                        style="width: 80px; height: 40px; font-size: 16px;"><?= $save; ?></button> -->
-
-                    <input type="submit" class="btn btn-success" id="save"
-                        style="width: 80px; height: 40px; font-size: 16px;" value="<?= $save; ?>">
-                    <button type="button" class="btn btn-default" data-bs-dismiss="modal"
-                        style="width: 80px; height: 40px; font-size: 16px; border-color:var(--green-color)"><?= $close; ?></button>
+                    <button type="button" class="hj-abtn hj-abtn--ghost" data-bs-dismiss="modal"><?= $close; ?></button>
+                    <button type="submit" class="hj-abtn hj-abtn--primary" id="save">
+                        <i class="fa-solid fa-paper-plane"></i><span><?= $lang == 'en' ? 'Submit application' : 'Gửi hồ sơ'; ?></span>
+                    </button>
                 </div>
-            </div>
-        </form>
+            </form>
+        </div>
     </div>
 </div>
 <!-- <script src="./src/js/home.js"></script> -->

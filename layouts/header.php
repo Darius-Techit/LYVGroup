@@ -230,11 +230,21 @@ $seo_meta = (isset($seo_page) && isset($seo[$seo_page])) ? $seo[$seo_page] : nul
                     if (cv) cv.remove();
                     return;
                 }
-                SeasonEffect.create(cv, {
+                var fx = SeasonEffect.create(cv, {
                     fullscreen: true,
                     respectReducedMotion: true,
                     qtyScale: (small && mobile === 'reduce') ? 0.5 : 1
-                }).setConfig(<?= json_encode($se_run, JSON_HEX_TAG | JSON_HEX_AMP | JSON_HEX_APOS | JSON_HEX_QUOT) ?>);
+                });
+                fx.setConfig(<?= json_encode($se_run, JSON_HEX_TAG | JSON_HEX_AMP | JSON_HEX_APOS | JSON_HEX_QUOT) ?>);
+
+                // Đang mở modal thì tắt hiệu ứng: canvas toàn màn hình vẽ lại mỗi khung hình
+                // tranh tài nguyên với hiệu ứng mở modal => modal mở chậm, giật. Đóng hết modal thì chạy lại.
+                document.addEventListener('show.bs.modal', function(e) {
+                    if (!e.defaultPrevented) fx.stop();
+                });
+                document.addEventListener('hidden.bs.modal', function() {
+                    if (!document.querySelector('.modal.show')) fx.start();
+                });
             });
         </script>
     <?php } ?>

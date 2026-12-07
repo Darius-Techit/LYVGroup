@@ -1,0 +1,351 @@
+/* ==========================================================================
+   Khối giới thiệu Lạc Tỷ (layouts/about-block.php), dùng ở trang Giới thiệu
+   (pages/intro.php) và trang chủ (pages/home.php, thêm class .ab--home).
+   Mọi class bắt đầu bằng .ab- để không đụng CSS khác.
+   Màu lấy theo bộ màu chung của site (header.css): --green-color,
+   --green-light-color, --yellow-color.
+   ========================================================================== */
+
+.ab {
+  --ab-green: var(--green-color, #11885c);
+  --ab-green-2: var(--green-light-color, #02af4f);
+  --ab-yellow: var(--yellow-color, #ffbd2b);
+  --ab-yellow-hi: #ffd86b;
+  --ab-yellow-lo: #f5a30f;
+  --ab-mint: #eaf8f1;
+  --ab-grad: linear-gradient(90deg, var(--ab-green), var(--ab-green-2));
+  --ab-gold: linear-gradient(180deg, var(--ab-yellow-hi) 5%, var(--ab-yellow) 50%, var(--ab-yellow-lo) 95%);
+  --ab-display: "Anton", "Montserrat", sans-serif;
+  --ab-script: "Playfair Display", Georgia, serif;
+
+  position: relative;
+  margin: 70px 0 20px; /* 70px: chừa tầng trên của header cố định (như các trang khác) */
+  padding-bottom: 72px;
+  color: var(--ab-green);
+  /* nền xanh bạc hà + vài vệt sáng chéo rất nhẹ như ảnh mẫu */
+  background:
+    linear-gradient(115deg, transparent 38%, rgba(255, 255, 255, 0.55) 46%, transparent 54%) 0 900px / 100% 1100px no-repeat,
+    linear-gradient(115deg, transparent 60%, rgba(255, 255, 255, 0.45) 66%, transparent 72%) 0 1900px / 100% 1200px no-repeat,
+    linear-gradient(180deg, var(--ab-mint) 0%, #f2fbf7 45%, #e7f6ee 100%);
+}
+
+/* trang chủ: khối nằm giữa trang (sau danh sách việc làm) nên không cần chừa chỗ cho header */
+.ab--home {
+  margin-top: 20px;
+}
+
+.ab-wrap {
+  width: 100%;
+  max-width: 1140px;
+  margin-inline: auto;
+  padding-inline: 24px;
+}
+
+/* ---------- Mở đầu ---------- */
+.ab-hero {
+  position: relative;
+  isolation: isolate;
+  padding: clamp(56px, 8vw, 112px) 0 clamp(48px, 6vw, 80px);
+  text-align: center;
+}
+
+/* ảnh nhà máy phía sau, mờ dần tới TRONG SUỐT (mask) để hòa vào nền của .ab:
+   nếu tô dần về một màu cố định thì đáy ảnh lệch màu với nền chuyển sắc bên dưới → lộ đường nối */
+.ab-hero::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background:
+    linear-gradient(rgba(234, 248, 241, 0.25), rgba(234, 248, 241, 0.25)),
+    url("../images/intro/lacty-factory.jpg") center 35% / cover no-repeat;
+  -webkit-mask-image: linear-gradient(180deg, #000 0%, rgba(0, 0, 0, 0.6) 38%, rgba(0, 0, 0, 0.1) 60%, transparent 74%);
+  mask-image: linear-gradient(180deg, #000 0%, rgba(0, 0, 0, 0.6) 38%, rgba(0, 0, 0, 0.1) 60%, transparent 74%);
+}
+
+.ab-hero__title {
+  margin: 0;
+  font-family: var(--ab-display);
+  font-weight: 400;
+  font-size: clamp(42px, 7.6vw, 108px);
+  line-height: 1.12;
+  letter-spacing: 0.01em;
+  color: var(--ab-green);
+  /* viền trắng bao ngoài chữ */
+  -webkit-text-stroke: 0.075em #fff;
+  paint-order: stroke fill;
+  filter: drop-shadow(0 8px 16px rgba(17, 136, 92, 0.25));
+}
+
+.ab-hero__tagline {
+  width: fit-content;
+  margin: clamp(14px, 2vw, 26px) auto 0;
+  padding: 0.1em 0.18em 0.06em; /* chừa chỗ cho dấu và nét nghiêng, không bị cắt */
+  font-family: var(--ab-script);
+  font-style: italic;
+  font-weight: 700;
+  font-size: clamp(26px, 3.7vw, 52px);
+  line-height: 1.22;
+  background: var(--ab-gold);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  filter: drop-shadow(0 2px 0 #fff) drop-shadow(0 6px 10px rgba(150, 100, 0, 0.18));
+}
+
+.ab-hero__tagline span {
+  display: block;
+  text-wrap: balance; /* điện thoại: không để 1 chữ rơi xuống dòng riêng */
+}
+
+.ab-hero__lead {
+  max-width: 1040px;
+  margin: clamp(40px, 6vw, 76px) auto 0;
+  font-style: italic;
+  font-weight: 500;
+  font-size: clamp(16px, 1.45vw, 19px);
+  line-height: 1.7;
+  text-align: left;
+}
+
+/* ---------- 3 thế mạnh ---------- */
+.ab-pillars {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: clamp(20px, 3vw, 36px);
+  align-items: stretch;
+  margin-bottom: clamp(64px, 8vw, 104px);
+}
+
+.ab-pillar {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 30px 26px 34px;
+  border-radius: 24px;
+  background: linear-gradient(180deg, #fff 0%, #f3f9f6 100%);
+  box-shadow:
+    0 0 0 1px rgba(165, 218, 196, 0.7),
+    0 4px 14px rgba(2, 175, 79, 0.12),
+    0 20px 34px -20px rgba(17, 136, 92, 0.55);
+  transition:
+    transform 0.3s ease,
+    box-shadow 0.3s ease;
+}
+
+.ab-pillar:hover {
+  transform: translateY(-4px);
+  box-shadow:
+    0 0 0 1px rgba(165, 218, 196, 0.9),
+    0 6px 18px rgba(2, 175, 79, 0.16),
+    0 26px 40px -20px rgba(17, 136, 92, 0.6);
+}
+
+/* số 01 / 02 / 03 trong vòng vàng (cùng tông với icon Quy trình ứng tuyển) */
+.ab-pillar__num {
+  display: grid;
+  place-items: center;
+  width: 88px;
+  height: 88px;
+  border-radius: 50%;
+  font-family: "Montserrat", sans-serif;
+  font-weight: 900;
+  font-size: 38px;
+  letter-spacing: -0.02em;
+  color: #fff;
+  text-shadow: 0 2px 6px rgba(180, 100, 0, 0.35);
+  background: radial-gradient(circle at 72% 22%, var(--ab-yellow-hi) 0%, var(--ab-yellow) 45%, var(--ab-yellow-lo) 100%);
+  box-shadow:
+    0 0 0 7px rgba(255, 189, 43, 0.18),
+    0 12px 26px -10px rgba(245, 163, 15, 0.75);
+}
+
+.ab-pillar__title {
+  width: fit-content;
+  margin: 18px auto;
+  /* chữ tô màu bằng background-clip chỉ hiện trong khung phần tử: chừa chỗ cho dấu chồng (Ể, Ờ...) */
+  padding: 0.14em 0.04em 0.06em;
+  font-family: "Montserrat", sans-serif;
+  font-weight: 800;
+  font-size: clamp(24px, 2.3vw, 31px);
+  line-height: 1.3;
+  text-align: center;
+  text-transform: uppercase;
+  background: var(--ab-grad);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.ab-pillar__text {
+  width: 100%;
+  font-style: italic;
+  font-size: 15.5px;
+  line-height: 1.6;
+  text-align: justify;
+}
+
+.ab-pillar__text p {
+  margin: 0 0 1.1em;
+}
+
+.ab-pillar__text p:last-child {
+  margin-bottom: 0;
+}
+
+/* ---------- Tại sao nên chọn Lạc Tỷ ---------- */
+.ab-why {
+  max-width: 980px;
+}
+
+.ab-why__title {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: center;
+  column-gap: 0.28em;
+  margin: 0 0 clamp(24px, 3vw, 34px);
+  font-weight: 400;
+  line-height: 1.1;
+}
+
+.ab-why__big {
+  font-family: var(--ab-display);
+  font-size: clamp(54px, 8vw, 100px);
+  color: var(--ab-green);
+  -webkit-text-stroke: 0.07em #fff;
+  paint-order: stroke fill;
+  filter: drop-shadow(0 8px 14px rgba(17, 136, 92, 0.22));
+}
+
+.ab-why__script {
+  padding: 0.1em 0.16em 0.08em 0.04em;
+  font-family: var(--ab-script);
+  font-style: italic;
+  font-weight: 600;
+  font-size: clamp(36px, 5.4vw, 68px);
+  background: var(--ab-gold);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  filter: drop-shadow(0 2px 0 #fff);
+}
+
+.ab-why__list {
+  display: grid;
+  gap: 12px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+/* viền chuyển màu xanh đậm → xanh tươi */
+.ab-why__item {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  min-height: 64px;
+  padding: 10px 22px 10px 12px;
+  border: 1.5px solid transparent;
+  border-radius: 14px;
+  background:
+    linear-gradient(#f6fcf9, #f6fcf9) padding-box,
+    var(--ab-grad) border-box;
+  transition:
+    transform 0.25s ease,
+    box-shadow 0.25s ease;
+}
+
+.ab-why__item:hover {
+  transform: translateX(4px);
+  box-shadow: 0 12px 24px -16px rgba(17, 136, 92, 0.55);
+}
+
+.ab-why__check {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  color: #fff;
+  font-size: 18px;
+  background: linear-gradient(135deg, var(--ab-green), var(--ab-green-2));
+  box-shadow: 0 6px 14px -6px rgba(17, 136, 92, 0.8);
+}
+
+.ab-why__item p {
+  margin: 0;
+  font-style: italic;
+  font-weight: 500;
+  font-size: 16px;
+  line-height: 1.5;
+}
+
+/* ---------- Máy tính bảng ---------- */
+@media (max-width: 991.98px) {
+  .ab-pillars {
+    grid-template-columns: 1fr;
+    max-width: 600px;
+  }
+
+  .ab-pillar__text {
+    text-align: left;
+  }
+}
+
+/* ---------- Điện thoại ---------- */
+@media (max-width: 575.98px) {
+  .ab-wrap {
+    padding-inline: 16px;
+  }
+
+  .ab-hero__lead {
+    font-size: 15.5px;
+  }
+
+  .ab-pillar {
+    padding: 26px 20px 28px;
+  }
+
+  .ab-pillar__num {
+    width: 72px;
+    height: 72px;
+    font-size: 30px;
+  }
+
+  .ab-why__title {
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+  }
+
+  .ab-why__item {
+    align-items: flex-start;
+    gap: 14px;
+    padding: 12px 14px 12px 10px;
+  }
+
+  .ab-why__check {
+    width: 34px;
+    height: 34px;
+    font-size: 15px;
+  }
+
+  .ab-why__item p {
+    font-size: 15px;
+    padding-top: 5px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ab-pillar,
+  .ab-why__item {
+    transition: none;
+  }
+
+  .ab-pillar:hover,
+  .ab-why__item:hover {
+    transform: none;
+  }
+}

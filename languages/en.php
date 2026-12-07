@@ -34,6 +34,49 @@ $intro_about = "● A dynamic and professional working environment that always r
 ● Full support for social, health, and unemployment insurance in accordance with regulations <br/>
 ● A stable company with many years of industry experience, a trusted workplace for long-term career growth <br/>";
 
+// About page (pages/intro.php)
+$ab_tagline = ["Over 35 years of experience", "in sports footwear manufacturing"];
+$ab_lead = "Founded in 1990, Lac Ty Co., Ltd. is a joint venture between An Lac Shoe Company (Vietnam)
+and Lai Yih Footwear Group (Taiwan). Over more than 35 years of growth, Lac Ty has steadily strengthened
+its position in sports footwear manufacturing and processing.";
+$ab_pillars = [
+    [
+        'title' => ["PRODUCTION", "CAPACITY"],
+        'text'  => [
+            "The company's main factory is located at 3–5 Ten Lua Street, An Lac Ward (formerly Binh Tan District), Ho Chi Minh City.",
+            "With years of experience, a skilled technical team and modern machinery and production lines, Lac Ty flexibly meets
+            a wide range of design and material requirements: from common fabrics such as cotton and denim to premium materials
+            such as imported PU leather and genuine leather.",
+        ],
+    ],
+    [
+        'title' => ["PEOPLE &", "QUALITY"],
+        'text'  => [
+            "Lac Ty currently has nearly 3,000 managers and employees.",
+            "With stable production capacity, strict quality management and close coordination between departments,
+            the company consistently meets its partners' standards while maintaining and improving product quality.",
+        ],
+    ],
+    [
+        'title' => ["SUSTAINABLE", "DEVELOPMENT"],
+        'text'  => [
+            "Alongside its production and business goals, Lac Ty is committed to sustainable development:
+            continuously improving product quality, enhancing working conditions, ensuring the safety and health of employees,
+            and stepping up environmental protection activities.",
+        ],
+    ],
+];
+$ab_why = ["WHY", "Choose Lac Ty?"];
+// [bold part, rest] – leave "" when there is no rest
+$ab_reasons = [
+    ["A professional, dynamic workplace", "Employees are always respected and listened to"],
+    ["A clear growth path", "Opportunities for promotion and salary increases"],
+    ["Transparent benefits", "Full entitlements for every employee"],
+    ["Free annual health check-ups", ""],
+    ["Full social, health and unemployment insurance as required by law", ""],
+    ["A stable company with long industry experience", "A trusted place to build a long-term career"],
+];
+
 //news
 $general_news = "NEWS";
 $see_all = "See all";

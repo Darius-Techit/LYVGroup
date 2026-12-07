@@ -1,8 +1,34 @@
+/* tiêu đề: cùng kiểu với tiêu đề trang Việc làm (.hj-heading trong job-list.css) */
 .env-title {
-    text-align: center;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    margin: 12px 0 26px;
+    font-size: clamp(20px, 2.3vw, 28px);
+    font-weight: 800;
+    line-height: 1.25;
+    letter-spacing: 0.4px;
     color: var(--yellow-color);
-    font-weight: bold;
-    margin-bottom: 20px;
+    text-align: center;
+}
+
+.env-title__icon {
+    flex: none;
+    width: 42px;
+    height: 42px;
+    display: grid;
+    place-items: center;
+    border-radius: 13px;
+    color: #fff;
+    background: linear-gradient(135deg, var(--green-color, #11885c), var(--green-light-color, #02af4f));
+    box-shadow: 0 10px 20px -10px rgba(17, 136, 92, 0.7);
+}
+
+.env-title__icon svg {
+    display: block;
+    width: 78%;
+    height: 78%;
 }
 
 .env-doc-list {
@@ -166,6 +192,19 @@
 
 .env-fallback .btn-env {
     margin: 6px;
+}
+
+@media (max-width: 575.98px) {
+    .env-title {
+        gap: 10px;
+        margin-bottom: 20px;
+    }
+
+    .env-title__icon {
+        width: 36px;
+        height: 36px;
+        border-radius: 11px;
+    }
 }
 
 @media (max-width: 768px) {

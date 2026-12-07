@@ -1,5 +1,7 @@
-﻿.navbar{
-  z-index: 2 !important;
+﻿/* header cố định phải nằm trên mọi thứ trong trang (nút trước/sau carousel, nút cuộn banner... đang z-index 1–20)
+   nhưng dưới modal Liên hệ (100) và lớp hiệu ứng mùa "phủ trên" (998) */
+.navbar{
+  z-index: 50 !important;
 }
 .screen-padding{
   padding:20px 80px;

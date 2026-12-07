@@ -322,6 +322,18 @@ const textLang = {
 const inputFile = document.getElementById("input_file");
 const fileText = document.getElementById("file_text");
 const btnRemove = document.getElementById("btn_remove");
+// khung chọn CV (.hj-file): bật/tắt trạng thái "đã chọn file" và "đang kéo thả"
+const fileBox = inputFile.closest(".hj-file");
+function syncFileBox() {
+  if (fileBox) fileBox.classList.toggle("has-file", inputFile.files.length > 0);
+}
+["dragenter", "dragover"].forEach((ev) =>
+  inputFile.addEventListener(ev, () => fileBox && fileBox.classList.add("is-drag"))
+);
+["dragleave", "drop"].forEach((ev) =>
+  inputFile.addEventListener(ev, () => fileBox && fileBox.classList.remove("is-drag"))
+);
+
 // xóa file đã up lên
 inputFile.addEventListener("change", function () {
   if (this.files.length > 0) {
@@ -329,16 +341,26 @@ inputFile.addEventListener("change", function () {
     btnRemove.style.display = "inline-block";
   } else {
     fileText.innerText =textLang[lang].no_file;
+    btnRemove.style.display = "none";
   }
+  syncFileBox();
+  // kiểm tra lại ngay để xoá/hiện lỗi CV
+  if ($("#apply_form").data("validator")) $(this).valid();
 });
 //file ở giao diện
 function btnFile() {
   inputFile.value = "";
   fileText.innerText = textLang[lang].no_file;
   btnRemove.style.display = "none";
+  syncFileBox();
 }
 
 btnRemove.addEventListener("click", btnFile);
+
+// nút gửi: khoá khi đang gửi để tránh bấm 2 lần
+function setApplyLoading(on) {
+  $("#save").prop("disabled", on).toggleClass("is-loading", on);
+}
 
 
 function onApply(id, dep_name, lang) {
@@ -484,21 +506,21 @@ function onApply(id, dep_name, lang) {
     messages: validationMessages[lang],
     errorPlacement: function (error, element) {
       if (element.attr("name") === "CV") {
-        error.insertAfter("#file_text"); // chèn lỗi sau span file_text
+        error.insertAfter(element.closest(".hj-file")); // chèn lỗi dưới khung chọn CV
       } else {
         error.insertAfter(element);
       }
     },
     highlight: function (element) {
       if ($(element).attr("name") === "CV") {
-        $(element).closest(".form-control").addClass("border-danger");
+        $(element).closest(".hj-file").addClass("border-danger");
       } else {
         $(element).addClass("is-invalid");
       }
     },
     unhighlight: function (element) {
       if ($(element).attr("name") === "CV") {
-        $(element).closest(".form-control").removeClass("border-danger");
+        $(element).closest(".hj-file").removeClass("border-danger");
       } else {
         $(element).removeClass("is-invalid");
       }
@@ -515,6 +537,12 @@ function onApply(id, dep_name, lang) {
         data: formData,
         contentType: false,
         processData: false,
+        beforeSend: function () {
+          setApplyLoading(true);
+        },
+        complete: function () {
+          setApplyLoading(false);
+        },
         success: function (response) {
           let res = JSON.parse(response);
           if (res.status === true) {
@@ -599,7 +627,8 @@ document.addEventListener("DOMContentLoaded", function () {
   const prevs = document.querySelectorAll(".prev-btn");
   const nexts = document.querySelectorAll(".next-btn");
   const jobs = document.querySelectorAll(".card-job");
-  const intros = document.querySelectorAll(".intro");
+  // khối giới thiệu (layouts/about-block.php): hiện dần từng phần — mở đầu, 3 thẻ, "Tại sao"
+  const intros = document.querySelectorAll(".ab--home > section");
   const news = document.querySelectorAll(".card-new");
   const prev_news = document.querySelectorAll(".prev-btn-new");
   const next_news = document.querySelectorAll(".next-btn-new");

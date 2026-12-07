@@ -14,22 +14,44 @@
     object-fit: cover;
 }
 
+/* phân trang: cùng kiểu với trang Việc làm (.jobs-page .pagination trong job-list.css) */
+.pagination {
+    gap: 8px;
+    margin-top: 32px;
+}
+
 .pagination .page-link {
+    min-width: 40px;
+    height: 40px;
+    display: grid;
+    place-items: center;
+    padding: 0 12px;
+    border: 1px solid #e2ece6;
+    border-radius: 12px !important; /* thắng bo góc riêng của nút đầu/cuối trong Bootstrap */
+    font-weight: 600;
+    color: #15332a;
+    background: #fff;
+    box-shadow: none;
+    transition: background-color 0.25s ease, border-color 0.25s ease, color 0.25s ease;
+}
+
+.pagination .page-link:hover {
     color: var(--green-color);
-    background-color: white;
-    border: 1px solid var(--green-color);
+    border-color: rgba(17, 136, 92, 0.45);
+    background: #f2f8f5;
 }
 
 .pagination .page-item.active .page-link {
-    color: white;
-    background-color: var(--green-color);
-    border-color: var(--green-color);
     z-index: 0;
-
+    color: #fff;
+    border-color: transparent;
+    background: linear-gradient(135deg, var(--green-color), var(--green-light-color));
+    box-shadow: 0 10px 20px -12px rgba(17, 136, 92, 0.9);
 }
 
-.page-link {
-    font-size: 14px;
+.pagination .page-item.disabled .page-link {
+    color: #b7c3bd;
+    background: #fff;
 }
 
 .new-text {
@@ -64,6 +86,52 @@
 .title-name {
     text-align: center;
     margin-bottom: 20px;
+}
+
+/* tiêu đề "Tin tức chung" (trang Tin tức + trang chủ): cùng kiểu với tiêu đề trang Việc làm
+   (.hj-heading trong job-list.css). Viết h2.news-heading để thắng .title-name của home.css */
+h2.news-heading {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    margin: 12px 0 26px;
+    font-size: clamp(20px, 2.3vw, 28px);
+    font-weight: 800;
+    line-height: 1.25;
+    letter-spacing: 0.4px;
+    color: var(--yellow-color);
+    text-align: center;
+}
+
+.news-heading__icon {
+    flex: none;
+    width: 42px;
+    height: 42px;
+    display: grid;
+    place-items: center;
+    border-radius: 13px;
+    background: linear-gradient(135deg, var(--green-color, #11885c), var(--green-light-color, #02af4f));
+    box-shadow: 0 10px 20px -10px rgba(17, 136, 92, 0.7);
+}
+
+.news-heading__icon img {
+    display: block;
+    width: 76%;
+    height: 76%;
+}
+
+@media (max-width: 575.98px) {
+    h2.news-heading {
+        gap: 10px;
+        margin-bottom: 20px;
+    }
+
+    .news-heading__icon {
+        width: 36px;
+        height: 36px;
+        border-radius: 11px;
+    }
 }
 
 .card-new {

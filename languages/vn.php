@@ -34,6 +34,49 @@ $intro_about ="● Môi trường làm việc năng động, chuyên nghiệp, l
 ● Hỗ trợ đầy đủ chế độ BHXH, BHYT, BHTN theo quy định <br/>
 ● Công ty ổn định, nhiều năm kinh nghiệm trong ngành, là nơi đáng tin cậy để an tâm làm việc lâu dài <br/>";
 
+// trang Giới thiệu (pages/intro.php)
+$ab_tagline = ["Hơn 35 năm kinh nghiệm", "trong ngành sản xuất giày thể thao"];
+$ab_lead = "Thành lập năm 1990, Công ty TNHH Lạc Tỷ là doanh nghiệp liên doanh giữa Công ty Giày An Lạc (Việt Nam)
+và Tập đoàn Lai Yih Footwear (Đài Loan). Qua hơn 35 năm hình thành và phát triển, Lạc Tỷ không ngừng khẳng định
+vị thế trong lĩnh vực sản xuất và gia công giày thể thao.";
+$ab_pillars = [
+    [
+        'title' => ["NĂNG LỰC", "SẢN XUẤT"],
+        'text'  => [
+            "Nhà máy chính của công ty đặt tại số 3–5 đường Tên Lửa, phường An Lạc (quận Bình Tân cũ), TP. Hồ Chí Minh.",
+            "Nhờ kinh nghiệm lâu năm, cùng với đội ngũ kỹ thuật chuyên môn và hệ thống máy móc, dây chuyền sản xuất hiện đại,
+            Lạc Tỷ đáp ứng linh hoạt nhiều yêu cầu về thiết kế và chất liệu: từ các loại vải phổ thông như cotton, denim
+            đến vật liệu cao cấp như da PU nhập khẩu và da thuộc.",
+        ],
+    ],
+    [
+        'title' => ["CON NGƯỜI &", "CHẤT LƯỢNG"],
+        'text'  => [
+            "Hiện nay, Lạc Tỷ có gần 3.000 cán bộ và công nhân viên.",
+            "Với năng lực sản xuất ổn định, quy trình quản lý chất lượng chặt chẽ và sự phối hợp nhịp nhàng giữa các bộ phận,
+            công ty luôn đáp ứng những tiêu chuẩn của đối tác, đồng thời duy trì và nâng cao chất lượng sản phẩm.",
+        ],
+    ],
+    [
+        'title' => ["PHÁT TRIỂN", "BỀN VỮNG"],
+        'text'  => [
+            "Bên cạnh mục tiêu phát triển sản xuất và kinh doanh, Lạc Tỷ luôn chú trọng định hướng phát triển bền vững:
+            không ngừng cải tiến chất lượng sản phẩm, nâng cao điều kiện làm việc, bảo đảm an toàn và sức khỏe cho người lao động,
+            đồng thời tăng cường các hoạt động bảo vệ môi trường.",
+        ],
+    ],
+];
+$ab_why = ["TẠI SAO", "Nên chọn Lạc Tỷ?"];
+// [phần in đậm, phần còn lại] – không có phần sau thì để ""
+$ab_reasons = [
+    ["Môi trường chuyên nghiệp, năng động", "Luôn tôn trọng và lắng nghe người lao động"],
+    ["Cơ hội phát triển rõ ràng", "Cơ hội thăng tiến và tăng lương"],
+    ["Phúc lợi minh bạch", "Bảo đảm quyền lợi cho tất cả nhân viên"],
+    ["Khám sức khỏe định kỳ miễn phí mỗi năm", ""],
+    ["Đầy đủ chế độ BHXH, BHYT, BHTN theo quy định", ""],
+    ["Công ty ổn định, nhiều năm kinh nghiệm trong ngành", "Nơi đáng tin cậy để an tâm làm việc lâu dài"],
+];
+
 //news
 $general_news = "TIN TỨC CHUNG";
 $see_all = "Xem tất cả";

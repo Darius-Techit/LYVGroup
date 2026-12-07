@@ -6,14 +6,17 @@ include('../src/conn.php');
 
 <head>
     <!-- <link rel="stylesheet" href="../assets/css/home.css"> -->
-    <link rel="stylesheet" href="../assets/css/new.css">
+    <link rel="stylesheet" href="../assets/css/new.css?v=<?= @filemtime(__DIR__ . '/../assets/css/new.css') ?>">
     <link href="../assets/vendor/ckeditor5/ckeditor5.css" rel="stylesheet">
 
 </head>
-<div class="screen-padding">
-    <div style="margin-top:70px">
-        <h2 style="color:var(--yellow-color);" class="title-name">
-            <img src="../assets/images/news.png" alt="" style="width: 24px;"> <?= $general_news; ?> <img src="../assets/images/news.png" alt="" style="width: 24px;">
+<!-- margin-top đặt ở khung ngoài (như trang Việc làm, Môi trường): nếu đặt ở div con,
+     margin của tiêu đề bị gộp vào (margin collapse) → tiêu đề cao hơn các trang khác 12px -->
+<div class="screen-padding" style="margin-top: 70px;">
+    <div>
+        <h2 class="title-name news-heading">
+            <span class="news-heading__icon"><img src="../assets/images/icon-news.svg" alt=""></span>
+            <?= $general_news; ?>
         </h2>
 
         <div class="position-relative ">
@@ -48,22 +51,22 @@ include('../src/conn.php');
                         $image = $row['Image_Content'];
 
                     ?>
-						
-                            <div class="p-3 card-new new-item" >
-								<a href="../pages/new_detail.php?news=<?php echo $id ?>&lang=<?= $lang; ?>" style="text-decoration:none;">
-									<div class="new-text">
-										<img src="<?= $image; ?>" alt="">
-										<?php if ($lang == 'vn') { ?>
-											<h3><?= $title; ?></h3>
-											<span><?= $description ?></span>
-										<?php } else { ?>
-											<h3><?= $title_en ?></h3>
-											<p><?= $description_en ?></p>
-										<?php } ?>
-									</div>
-								</a>
-							</div>
-						
+
+                        <div class="p-3 card-new new-item">
+                            <a href="../pages/new_detail.php?news=<?php echo $id ?>&lang=<?= $lang; ?>" style="text-decoration:none;">
+                                <div class="new-text">
+                                    <img src="<?= $image; ?>" alt="">
+                                    <?php if ($lang == 'vn') { ?>
+                                        <h3><?= $title; ?></h3>
+                                        <span><?= $description ?></span>
+                                    <?php } else { ?>
+                                        <h3><?= $title_en ?></h3>
+                                        <p><?= $description_en ?></p>
+                                    <?php } ?>
+                                </div>
+                            </a>
+                        </div>
+
                     <?php }; ?>
                 </div>
             </div>
@@ -74,7 +77,7 @@ include('../src/conn.php');
             <div class="text-center"><?= $no_news ?></div>
         <?php } else { ?>
             <nav aria-label="Page navigation">
-                <ul class="pagination justify-content-center mt-3">
+                <ul class="pagination justify-content-center">
                     <!-- Previous -->
                     <li class="page-item <?= ($page <= 1) ? 'disabled' : '' ?>">
                         <a class="page-link" href="?page=<?= max(1, $page - 1) ?>" aria-label="Previous">

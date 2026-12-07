@@ -20,7 +20,39 @@ $env_first = $env_documents[0];
 </head>
 
 <div style="margin-top: 70px;" class="screen-padding">
-    <h1 class="title-name env-title h2">🌿 <?= $env_title; ?> 🌿</h1>
+    <h1 class="env-title">
+        <!-- icon trái đất + lá (vẽ SVG vì Font Awesome bản free không có icon này) -->
+        <span class="env-title__icon" aria-hidden="true">
+            <svg viewBox="0 0 64 64">
+                <defs>
+                    <clipPath id="env-globe-clip"><circle cx="27" cy="37" r="16" /></clipPath>
+                    <!-- gân lá: khoét trong suốt để thấy màu nền ô -->
+                    <mask id="env-leaf-veins">
+                        <rect width="64" height="64" fill="#fff" />
+                        <g fill="none" stroke="#000" stroke-width="1.3" stroke-linecap="round">
+                            <path d="M48.5 14.2L57.5 5.5" />
+                            <path d="M40.3 19.5L35.3 10.5" />
+                            <path d="M45.5 22.2L56 20.2" />
+                        </g>
+                    </mask>
+                </defs>
+                <!-- vòng địa cầu, hở ở góc trên phải cho cành lá mọc ra -->
+                <path d="M46.3 31.8A20 20 0 1 1 32.2 17.7" fill="none" stroke="currentColor" stroke-width="4.4" stroke-linecap="round" />
+                <g fill="currentColor" clip-path="url(#env-globe-clip)">
+                    <path d="M11 29C13 23 19 20.5 26 21.5C27 24.5 24 26.5 23 29.5C21 31 20 33 21.5 35.5C19 36.5 17 35 15.5 37.5C13 36.5 11 34 11 29Z" />
+                    <path d="M21 39.5C24 38.5 27 40 28.5 43C29.5 46 27.5 49.5 25.5 54C23 52.5 22 48.5 21 45.5C20 43 19 41 21 39.5Z" />
+                    <path d="M31 25.5C34 23.5 38 24.5 40.5 27C41.5 30 39.5 31 37.5 31.5C39.5 33 42.5 34 43.5 37.5C43.5 41.5 40.5 44.5 38.5 47.5C37 49.5 35 50.5 34 48C34 45 33 42 32 40C30 39 29 36 30 34C31 32 30 29 31 25.5Z" />
+                </g>
+                <path d="M41 25.5C43 21.5 45.5 18 49 14" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" />
+                <g fill="currentColor" mask="url(#env-leaf-veins)">
+                    <path d="M46.5 16C45 8 51 2.5 60 3C60.5 12 54.5 17 46.5 16Z" />
+                    <path d="M41.5 21.5C34 21.5 31.5 14 33.5 8C40.5 9 44 15 41.5 21.5Z" />
+                    <path d="M43.5 22.5C46.5 16.5 54 15 58.5 20C54.5 26 47.5 26.5 43.5 22.5Z" />
+                </g>
+            </svg>
+        </span>
+        <?= $env_title; ?>
+    </h1>
 
     <div class="env-doc-list">
         <?php foreach ($env_documents as $i => $doc) { ?>
